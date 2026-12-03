@@ -1,5 +1,8 @@
 import { MultiResourceLoader, SimpleResourceLoader, CSSLoader, JSLoader, ResourceLoader } from './loader'
 
+// Tailwind classes of the progress bar (the background color is added per state)
+const PROGRESS_BAR_CLASSES = 'h-full flex flex-col justify-center items-center overflow-hidden whitespace-nowrap text-center text-xs text-white transition-[width] duration-200'
+
 export default class ResourcesLoader {
 
     private _loader: MultiResourceLoader
@@ -41,10 +44,10 @@ export default class ResourcesLoader {
         indicator.className = 'resources-loader-indicator'
 
         const progress = document.createElement('div')
-        progress.className = 'progress resources-loader-progress'
+        progress.className = 'resources-loader-progress'
 
         this._progressBarElement = document.createElement('div')
-        this._progressBarElement.className = 'progress-bar bg-primary'
+        this._progressBarElement.className = PROGRESS_BAR_CLASSES + ' bg-primary'
         this._progressBarElement.setAttribute('style', 'width: 0%')
 
         progress.appendChild(this._progressBarElement)
@@ -106,7 +109,7 @@ export default class ResourcesLoader {
         }
 
         this._progressBarElement.setAttribute('style', 'width: 100%')
-        this._progressBarElement.className = 'progress-bar bg-danger'
+        this._progressBarElement.className = PROGRESS_BAR_CLASSES + ' bg-danger'
 
         if (this.errorMessage) {
             this._element.className = this._element.className + ' error'

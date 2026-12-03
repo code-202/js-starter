@@ -1,6 +1,7 @@
 import path from 'node:path'
 import { CleanWebpackPlugin } from 'clean-webpack-plugin';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
+import CssMinimizerPlugin from 'css-minimizer-webpack-plugin';
 
 const __dirname = import.meta.dirname
 
@@ -17,6 +18,14 @@ export default {
         filename: '[name].js',
         libraryTarget: "umd", // universal module definition
         publicPath: '/dist/'
+    },
+
+    optimization: {
+        minimizer: [
+            // Keep webpack's default JS minimizer (Terser) in production
+            '...',
+            new CssMinimizerPlugin(),
+        ],
     },
 
     // Enable sourcemaps for debugging webpack's output.
@@ -46,15 +55,20 @@ export default {
                 loader: "source-map-loader"
             },
             {
-                test: /\.s[ac]ss$/i,
+                test: /\.css$/i,
                 use: [
                     MiniCssExtractPlugin.loader,
-                    // Creates `style` nodes from JS strings
-                    //'style-loader',
                     // Translates CSS into CommonJS
                     { loader: 'css-loader', options: { url: false, sourceMap: true } },
-                    // Compiles Sass to CSS
-                    'sass-loader',
+                    // Runs Tailwind (and other PostCSS plugins) on the CSS
+                    {
+                        loader: 'postcss-loader',
+                        options: {
+                            postcssOptions: {
+                                plugins: ['@tailwindcss/postcss'],
+                            },
+                        },
+                    }
                 ],
             }
         ]

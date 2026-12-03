@@ -1,4 +1,5 @@
-import '../css/starter.scss'
+import '../css/tailwind.css'
+import '../css/starter.css'
 
 import ResourcesLoader from './lib/resources-loader'
 

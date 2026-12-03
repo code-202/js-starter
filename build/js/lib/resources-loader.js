@@ -1,6 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const loader_1 = require("./loader");
+// Tailwind classes of the progress bar (the background color is added per state)
+const PROGRESS_BAR_CLASSES = 'h-full flex flex-col justify-center items-center overflow-hidden whitespace-nowrap text-center text-xs text-white transition-[width] duration-200';
 class ResourcesLoader {
     _loader;
     _element;
@@ -33,9 +35,9 @@ class ResourcesLoader {
         const indicator = document.createElement('div');
         indicator.className = 'resources-loader-indicator';
         const progress = document.createElement('div');
-        progress.className = 'progress resources-loader-progress';
+        progress.className = 'resources-loader-progress';
         this._progressBarElement = document.createElement('div');
-        this._progressBarElement.className = 'progress-bar bg-primary';
+        this._progressBarElement.className = PROGRESS_BAR_CLASSES + ' bg-primary';
         this._progressBarElement.setAttribute('style', 'width: 0%');
         progress.appendChild(this._progressBarElement);
         indicator.appendChild(progress);
@@ -86,7 +88,7 @@ class ResourcesLoader {
             return;
         }
         this._progressBarElement.setAttribute('style', 'width: 100%');
-        this._progressBarElement.className = 'progress-bar bg-danger';
+        this._progressBarElement.className = PROGRESS_BAR_CLASSES + ' bg-danger';
         if (this.errorMessage) {
             this._element.className = this._element.className + ' error';
             this._progressBarElement.appendChild(document.createTextNode(this.errorMessage));

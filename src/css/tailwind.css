@@ -1,0 +1,24 @@
+/*
+ * Tailwind CSS v4 (theme, base/preflight, utilities).
+ *
+ * Size optimizations:
+ * - theme(reference): the default theme variables are available to utilities
+ *   but are only emitted when used (instead of the full palette in :root).
+ * - source(none) on utilities + explicit @source: only classes found in src/js
+ *   are generated (no scan of README, lockfile, build output...).
+ *
+ * Note: the preflight (CSS reset) also applies to the host page that loads
+ * this library, since it resets base element styles globally.
+ */
+@import "tailwindcss/theme.css" layer(theme) theme(reference);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+/* Project colors, used as bg-primary, bg-danger, text-primary... */
+@theme {
+    --color-primary: #6ccbc7;
+    --color-danger: #dc3545;
+}
+
+/* Files scanned for utility class names */
+@source "../js";
