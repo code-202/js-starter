@@ -1,6 +1,6 @@
 {
     "name": "@code-202/starter",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "main": "build/js/lib/index.js",
     "typings": "build/js/lib/index",
     "repository": "git@github.com:code-202/js-starter.git",
@@ -9,7 +9,8 @@
     "private": false,
     "files": [
         "build",
-        "public/dist"
+        "public/dist",
+        "src/css"
     ],
     "publishConfig": {
         "access": "public"
