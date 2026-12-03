@@ -7,6 +7,13 @@
     "author": "jngermon <jn.germon@code202.fr>",
     "license": "MIT",
     "private": false,
+    "files": [
+        "build",
+        "public/dist"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
     "scripts": {
         "dev": "concurrently -k -n \"Typescript,TSLint\" -p \"[{name}]\" -c \"blue,green\" \"tsc --watch\" \"esw --watch --ext=.ts,.tsx ./src\"",
         "eslint": "eslint --ext=.ts,.tsx src/js/*",
