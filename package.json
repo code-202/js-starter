@@ -41,7 +41,7 @@
         "tailwindcss": "^4.3.5",
         "ts-loader": "^9.6.2",
         "typescript": "^6.0.1",
-        "typescript-eslint": "^8.70.1",
+        "typescript-eslint": "^8.74.0",
         "watch": "^1.0.2",
         "webpack": "^5.111.1",
         "webpack-cli": "^7.2.3"
